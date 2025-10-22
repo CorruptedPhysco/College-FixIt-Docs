@@ -1,1 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College FixIt - Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #3498db;
+        }
+
+        .sidebar p {
+            font-size: 0.9rem;
+            color: #bdc3c7;
+            margin-bottom: 30px;
+        }
+
+        .nav-section {
+            margin-bottom: 20px;
+        }
+
+        .nav-section h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #95a5a6;
+            margin-bottom: 10px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 8px 12px;
+            color: #ecf0f1;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            transition: background 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #34495e;
+        }
+
+        .nav-link.active {
+            background: #3498db;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 250px;
+            flex: 1;
+            padding: 40px;
+            max-width: 900px;
+        }
+
+        .content-section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #546e7a;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #3498db;
+            color: white;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            margin-right: 5px;
+        }
+
+        .badge.optional {
+            background: #95a5a6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .note {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h1>College FixIt</h1>
+            <p>Complaint Management System</p>
+
+            <div class="nav-section">
+                <h3>Getting Started</h3>
+                <a href="#overview" class="nav-link">Overview</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#tech-stack" class="nav-link">Tech Stack</a>
+                <a href="#installation" class="nav-link">Installation</a>
+            </div>
+
+            <div class="nav-section">
+                <h3>Configuration</h3>
+                <a href="#firebase" class="nav-link">Firebase Setup</a>
+                <a href="#emailjs" class="nav-link">EmailJS Setup</a>
+                <a href="#env-variables" class="nav-link">Environment Variables</a>
+            </div>
+
+            <div class="nav-section">
+                <h3>Development</h3>
+                <a href="#structure" class="nav-link">Project Structure</a>
+                <a href="#components" class="nav-link">Components</a>
+                <a href="#api" class="nav-link">API Reference</a>
+            </div>
+
+            <div class="nav-section">
+                <h3>Deployment</h3>
+                <a href="#deployment" class="nav-link">Deploy Guide</a>
+                <a href="#troubleshooting" class="nav-link">Troubleshooting</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview -->
+            <section id="overview" class="content-section">
+                <h2>Project Overview</h2>
+                <p><strong>College FixIt</strong> is a modern web application designed for college complaint management. It provides a streamlined platform for students to submit complaints and administrators to manage them efficiently.</p>
+                
+                <h3>Key Highlights</h3>
+                <ul>
+                    <li><strong>Role-based Access Control:</strong> Separate interfaces for students and administrators</li>
+                    <li><strong>Real-time Updates:</strong> Live complaint status tracking</li>
+                    <li><strong>Email Notifications:</strong> Automated notifications for complaint updates</li>
+                    <li><strong>Responsive Design:</strong> Works seamlessly across all devices</li>
+                    <li><strong>Firebase Integration:</strong> Cloud-based data storage with offline fallback</li>
+                </ul>
+            </section>
+
+            <!-- Features -->
+            <section id="features" class="content-section">
+                <h2>Features</h2>
+                
+                <h3>For Students</h3>
+                <ul>
+                    <li>Submit detailed complaints with categorization</li>
+                    <li>Track complaint status (pending/resolved)</li>
+                    <li>Select from predefined engineering departments</li>
+                    <li>Receive email notifications when complaints are resolved</li>
+                </ul>
+
+                <h3>For Administrators</h3>
+                <ul>
+                    <li>View all submitted complaints</li>
+                    <li>Update complaint status (pending/resolved)</li>
+                    <li>Filter complaints by status</li>
+                    <li>Receive email alerts for new complaints</li>
+                </ul>
+
+                <h3>System Features</h3>
+                <ul>
+                    <li>Secure authentication with role-based access</li>
+                    <li>Light/dark mode toggle</li>
+                    <li>Mobile-first responsive design</li>
+                    <li>Offline support with localStorage fallback</li>
+                    <li>Comprehensive error handling</li>
+                </ul>
+            </section>
+
+            <!-- Tech Stack -->
+            <section id="tech-stack" class="content-section">
+                <h2>Technology Stack</h2>
+                
+                <h3>Frontend</h3>
+                <table>
+                    <tr>
+                        <th>Technology</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>React 18.3.1</td>
+                        <td>UI framework with hooks</td>
+                    </tr>
+                    <tr>
+                        <td>TypeScript</td>
+                        <td>Type-safe development</td>
+                    </tr>
+                    <tr>
+                        <td>Vite</td>
+                        <td>Build tool and dev server</td>
+                    </tr>
+                    <tr>
+                        <td>Tailwind CSS</td>
+                        <td>Utility-first styling</td>
+                    </tr>
+                    <tr>
+                        <td>shadcn/ui</td>
+                        <td>Component library</td>
+                    </tr>
+                </table>
+
+                <h3>Backend & Services</h3>
+                <table>
+                    <tr>
+                        <th>Service</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>Firebase Auth</td>
+                        <td>User authentication</td>
+                    </tr>
+                    <tr>
+                        <td>Firestore</td>
+                        <td>Cloud database</td>
+                    </tr>
+                    <tr>
+                        <td>EmailJS</td>
+                        <td>Email notifications</td>
+                    </tr>
+                    <tr>
+                        <td>localStorage</td>
+                        <td>Offline data persistence</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Installation -->
+            <section id="installation" class="content-section">
+                <h2>Installation</h2>
+                
+                <h3>Prerequisites</h3>
+                <ul>
+                    <li>Node.js (v16 or higher)</li>
+                    <li>npm or yarn package manager</li>
+                    <li>Firebase project <span class="badge optional">Optional</span></li>
+                    <li>EmailJS account <span class="badge optional">Optional</span></li>
+                </ul>
+
+                <h3>Setup Steps</h3>
+                <ol>
+                    <li><strong>Clone the repository</strong>
+                        <pre><code>git clone &lt;repository-url&gt;
+cd college-fixit</code></pre>
+                    </li>
+                    
+                    <li><strong>Install dependencies</strong>
+                        <pre><code>npm install</code></pre>
+                    </li>
+                    
+                    <li><strong>Configure environment variables</strong>
+                        <p>Create a <code>.env.local</code> file in the root directory (see Environment Variables section)</p>
+                    </li>
+                    
+                    <li><strong>Start development server</strong>
+                        <pre><code>npm run dev</code></pre>
+                    </li>
+                    
+                    <li><strong>Build for production</strong>
+                        <pre><code>npm run build</code></pre>
+                    </li>
+                </ol>
+
+                <div class="note">
+                    <strong>Note:</strong> The application works with localStorage by default. Firebase and EmailJS are optional but recommended for production use.
+                </div>
+            </section>
+
+            <!-- Firebase Setup -->
+            <section id="firebase" class="content-section">
+                <h2>Firebase Setup</h2>
+                <span class="badge optional">Optional</span>
+                
+                <h3>Create Firebase Project</h3>
+                <ol>
+                    <li>Go to <a href="https://console.firebase.google.com/" target="_blank">Firebase Console</a></li>
+                    <li>Create a new project</li>
+                    <li>Enable Authentication (Email/Password)</li>
+                    <li>Enable Firestore Database</li>
+                </ol>
+
+                <h3>Firestore Security Rules</h3>
+                <pre><code>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null 
+        && request.auth.uid == userId;
+    }
+    
+    match /complaints/{complaintId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}</code></pre>
+
+                <h3>Get Configuration</h3>
+                <ol>
+                    <li>Go to Project Settings → General</li>
+                    <li>Scroll to "Your apps" section</li>
+                    <li>Click on the web app icon (&lt;/&gt;)</li>
+                    <li>Copy the configuration values</li>
+                    <li>Add them to your <code>.env.local</code> file</li>
+                </ol>
+            </section>
+
+            <!-- EmailJS Setup -->
+            <section id="emailjs" class="content-section">
+                <h2>EmailJS Setup</h2>
+                <span class="badge optional">Optional</span>
+                
+                <h3>Create Account</h3>
+                <ol>
+                    <li>Sign up at <a href="https://www.emailjs.com/" target="_blank">EmailJS</a></li>
+                    <li>Create an email service (Gmail, Outlook, etc.)</li>
+                    <li>Note your Service ID</li>
+                    <li>Get your Public Key from Account settings</li>
+                </ol>
+
+                <h3>Create Email Templates</h3>
+                <p>You need two templates:</p>
+                
+                <h4>1. Admin Alert Template</h4>
+                <p>For notifying admins of new complaints. Use these variables:</p>
+                <ul>
+                    <li><code>{{to_email}}</code> - Admin email</li>
+                    <li><code>{{student_name}}</code> - Student name</li>
+                    <li><code>{{complaint_title}}</code> - Complaint title</li>
+                    <li><code>{{department}}</code> - Department</li>
+                    <li><code>{{complaint_description}}</code> - Description</li>
+                </ul>
+
+                <h4>2. User Alert Template</h4>
+                <p>For notifying students when complaints are resolved. Use these variables:</p>
+                <ul>
+                    <li><code>{{to_email}}</code> - Student email</li>
+                    <li><code>{{to_name}}</code> - Student name</li>
+                    <li><code>{{complaint_title}}</code> - Complaint title</li>
+                    <li><code>{{status}}</code> - New status</li>
+                </ul>
+            </section>
+
+            <!-- Environment Variables -->
+            <section id="env-variables" class="content-section">
+                <h2>Environment Variables</h2>
+                
+                <p>Create a <code>.env.local</code> file in the root directory:</p>
+                
+                <pre><code># Firebase Configuration (Optional)
+VITE_FIREBASE_API_KEY=your-api-key
+VITE_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your-project-id
+VITE_FIREBASE_STORAGE_BUCKET=your-project.appspot.com
+VITE_FIREBASE_MESSAGING_SENDER_ID=your-sender-id
+VITE_FIREBASE_APP_ID=your-app-id
+
+# EmailJS Configuration (Optional)
+VITE_EMAILJS_SERVICE_ID=your-service-id
+VITE_EMAILJS_PUBLIC_KEY=your-public-key
+VITE_ADMIN_EMAIL=admin@college.edu
+
+# Force localStorage mode (Optional)
+VITE_FORCE_LOCALSTORAGE=true</code></pre>
+
+                <div class="note">
+                    <strong>Note:</strong> Set <code>VITE_FORCE_LOCALSTORAGE=true</code> to use localStorage even when Firebase is configured. This is useful for testing.
+                </div>
+            </section>
+
+            <!-- Project Structure -->
+            <section id="structure" class="content-section">
+                <h2>Project Structure</h2>
+                
+                <pre><code>src/
+├── components/          # React components
+│   ├── ui/             # shadcn/ui components
+│   ├── ComplaintForm.tsx
+│   ├── ComplaintsList.tsx
+│   ├── LoginForm.tsx
+│   ├── RoleSwitcher.tsx
+│   └── ThemeToggle.tsx
+├── contexts/           # React contexts
+│   ├── AuthContext.tsx
+│   ├── ThemeContext.tsx
+│   └── NotificationContext.tsx
+├── services/          # External services
+│   ├── firebaseService.ts
+│   └── emailService.ts
+├── types/             # TypeScript types
+│   └── complaint.ts
+├── utils/             # Utility functions
+│   └── storage.ts
+├── config/            # Configuration
+│   └── firebase.ts
+├── pages/             # Page components
+│   ├── Index.tsx
+│   └── NotFound.tsx
+└── App.tsx            # Main app component</code></pre>
+            </section>
+
+            <!-- Components -->
+            <section id="components" class="content-section">
+                <h2>Core Components</h2>
+                
+                <h3>ComplaintForm</h3>
+                <p>Allows students to submit new complaints.</p>
+                <pre><code>&lt;ComplaintForm onSubmitSuccess={handleSuccess} /&gt;</code></pre>
+                <p><strong>Props:</strong></p>
+                <ul>
+                    <li><code>onSubmitSuccess</code>: Callback function called after successful submission</li>
+                </ul>
+
+                <h3>ComplaintsList</h3>
+                <p>Displays and manages complaints based on user role.</p>
+                <pre><code>&lt;ComplaintsList 
+  userRole={userRole} 
+  refreshTrigger={refreshCount} 
+/&gt;</code></pre>
+                <p><strong>Props:</strong></p>
+                <ul>
+                    <li><code>userRole</code>: Current user's role ('student' or 'admin')</li>
+                    <li><code>refreshTrigger</code>: Number that triggers list refresh when changed</li>
+                </ul>
+
+                <h3>LoginForm</h3>
+                <p>Handles user authentication and registration.</p>
+                <pre><code>&lt;LoginForm /&gt;</code></pre>
+                <p>No props required. Uses AuthContext internally.</p>
+
+                <h3>RoleSwitcher</h3>
+                <p>Allows switching between student and admin views.</p>
+                <pre><code>&lt;RoleSwitcher 
+  currentRole={role} 
+  onRoleChange={handleRoleChange} 
+/&gt;</code></pre>
+            </section>
+
+            <!-- API Reference -->
+            <section id="api" class="content-section">
+                <h2>API Reference</h2>
+                
+                <h3>Authentication Functions</h3>
+                
+                <h4>registerUser()</h4>
+                <pre><code>registerUser(
+  email: string, 
+  password: string, 
+  role: 'student' | 'admin', 
+  studentId?: string
+): Promise&lt;User&gt;</code></pre>
+                <p>Registers a new user with the specified role.</p>
+
+                <h4>loginUser()</h4>
+                <pre><code>loginUser(
+  email: string, 
+  password: string
+): Promise&lt;User&gt;</code></pre>
+                <p>Authenticates a user and returns user data.</p>
+
+                <h4>logoutUser()</h4>
+                <pre><code>logoutUser(): Promise&lt;void&gt;</code></pre>
+                <p>Logs out the current user.</p>
+
+                <h3>Complaint Management Functions</h3>
+                
+                <h4>saveComplaintToFirestore()</h4>
+                <pre><code>saveComplaintToFirestore(
+  complaint: Complaint
+): Promise&lt;string&gt;</code></pre>
+                <p>Saves a complaint and returns the complaint ID.</p>
+
+                <h4>getComplaintsFromFirestore()</h4>
+                <pre><code>getComplaintsFromFirestore(): Promise&lt;Complaint[]&gt;</code></pre>
+                <p>Retrieves all complaints from the database.</p>
+
+                <h4>updateComplaintStatusInFirestore()</h4>
+                <pre><code>updateComplaintStatusInFirestore(
+  id: string, 
+  status: 'pending' | 'resolved'
+): Promise&lt;void&gt;</code></pre>
+                <p>Updates the status of a specific complaint.</p>
+
+                <h3>Email Functions</h3>
+                
+                <h4>sendAdminNotification()</h4>
+                <pre><code>sendAdminNotification(
+  complaint: Complaint
+): Promise&lt;boolean&gt;</code></pre>
+                <p>Sends email notification to admin about new complaint.</p>
+
+                <h4>sendUserNotification()</h4>
+                <pre><code>sendUserNotification(
+  complaint: Complaint, 
+  userEmail: string
+): Promise&lt;boolean&gt;</code></pre>
+                <p>Sends email notification to user about complaint update.</p>
+            </section>
+
+            <!-- Deployment -->
+            <section id="deployment" class="content-section">
+                <h2>Deployment</h2>
+                
+                <h3>Build for Production</h3>
+                <pre><code>npm run build</code></pre>
+                <p>This creates an optimized production build in the <code>dist</code> directory.</p>
+
+                <h3>Deployment Platforms</h3>
+                
+                <h4>Vercel</h4>
+                <ol>
+                    <li>Connect your GitHub repository to Vercel</li>
+                    <li>Configure environment variables in Vercel dashboard</li>
+                    <li>Deploy automatically on push</li>
+                </ol>
+
+                <h4>Netlify</h4>
+                <ol>
+                    <li>Connect repository to Netlify</li>
+                    <li>Set build command: <code>npm run build</code></li>
+                    <li>Set publish directory: <code>dist</code></li>
+                    <li>Add environment variables in Netlify dashboard</li>
+                </ol>
+
+                <h4>Firebase Hosting</h4>
+                <pre><code>npm install -g firebase-tools
+firebase login
+firebase init hosting
+firebase deploy</code></pre>
+
+                <div class="warning">
+                    <strong>Important:</strong> Remember to set all environment variables in your deployment platform before deploying.
+                </div>
+            </section>
+
+            <!-- Troubleshooting -->
+            <section id="troubleshooting" class="content-section">
+                <h2>Troubleshooting</h2>
+                
+                <h3>Firebase Connection Issues</h3>
+                <p><strong>Problem:</strong> "Firebase not configured" error</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                    <li>Verify all Firebase environment variables are set correctly</li>
+                    <li>Check Firebase project settings</li>
+                    <li>Ensure Firestore security rules are configured</li>
+                    <li>Try setting <code>VITE_FORCE_LOCALSTORAGE=true</code> to test with localStorage</li>
+                </ul>
+
+                <h3>Email Notifications Not Working</h3>
+                <p><strong>Problem:</strong> Emails not being sent</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                    <li>Verify EmailJS service ID and public key</li>
+                    <li>Check email templates are created correctly</li>
+                    <li>Ensure template variables match the code</li>
+                    <li>Test email service in EmailJS dashboard</li>
+                </ul>
+
+                <h3>Authentication Issues</h3>
+                <p><strong>Problem:</strong> Login/registration fails</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                    <li>Check Firebase Authentication is enabled</li>
+                    <li>Verify Email/Password provider is enabled</li>
+                    <li>Check browser console for specific error messages</li>
+                    <li>Ensure user has network connection</li>
+                </ul>
+
+                <h3>Data Not Persisting</h3>
+                <p><strong>Problem:</strong> Data lost on page refresh</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                    <li>Check if Firebase is connected (look for console messages)</li>
+                    <li>Verify Firestore rules allow read/write</li>
+                    <li>Check localStorage fallback is working</li>
+                    <li>Clear browser cache and try again</li>
+                </ul>
+
+                <h3>Enable Debug Mode</h3>
+                <p>Open browser console and run:</p>
+                <pre><code>localStorage.setItem('debug', 'true');</code></pre>
+                <p>Then refresh the page to see detailed logs.</p>
+            </section>
+
+            <!-- Footer -->
+            <section class="content-section">
+                <h2>Support & Contributing</h2>
+                <p>For technical support or questions:</p>
+                <ul>
+                    <li>Check the troubleshooting section above</li>
+                    <li>Review Firebase and EmailJS documentation</li>
+                    <li>Create an issue in the repository</li>
+                </ul>
+                
+                <div class="note">
+                    <strong>Made by deepu for FOSSHACK V1.0</strong>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Update active link
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Highlight active section on scroll
+        const sections = document.querySelectorAll('.content-section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
